@@ -1,0 +1,544 @@
+```html id="codigo-completo-etfa"
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>500 DÍAS - ETFA</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#031120;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* ================================= */
+    /* HEADER */
+    /* ================================= */
+
+    header{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px 20px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* FONDO AVIÓN */
+
+    header::before{
+      content:"";
+      position:absolute;
+      width:100%;
+      height:100%;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.82)),
+      url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1600&auto=format&fit=crop");
+
+      background-size:cover;
+      background-position:center;
+      z-index:-2;
+    }
+
+    header::after{
+      content:"";
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.2),
+      rgba(3,17,32,1)
+      );
+      z-index:-1;
+    }
+
+    .contenido{
+      max-width:1100px;
+      animation:aparecer 2s ease;
+    }
+
+    .logo{
+      width:150px;
+      margin-bottom:20px;
+      filter:drop-shadow(0 0 20px rgba(255,255,255,0.4));
+    }
+
+    h1{
+      font-size:7rem;
+      letter-spacing:6px;
+      text-shadow:0 0 30px rgba(255,255,255,0.4);
+    }
+
+    .subtitulo{
+      font-size:2rem;
+      color:#35a2ff;
+      margin-bottom:25px;
+      letter-spacing:3px;
+      font-weight:bold;
+    }
+
+    .descripcion{
+      max-width:900px;
+      margin:auto;
+      background:rgba(255,255,255,0.08);
+      padding:35px;
+      border-radius:25px;
+      line-height:1.8;
+      font-size:1.15rem;
+      backdrop-filter:blur(6px);
+      box-shadow:0 0 25px rgba(0,0,0,0.5);
+    }
+
+    /* ================================= */
+    /* CONTADOR */
+    /* ================================= */
+
+    .contador{
+      margin-top:50px;
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .box{
+      width:180px;
+      padding:30px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.1);
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .box:hover{
+      transform:translateY(-10px);
+      background:rgba(255,255,255,0.15);
+    }
+
+    .numero{
+      font-size:4rem;
+      color:#35a2ff;
+      font-weight:bold;
+    }
+
+    .texto-box{
+      margin-top:10px;
+      font-size:1.1rem;
+      text-transform:uppercase;
+      letter-spacing:2px;
+    }
+
+    /* ================================= */
+    /* SECCIONES */
+    /* ================================= */
+
+    section{
+      padding:90px 10%;
+    }
+
+    .titulo{
+      text-align:center;
+      font-size:3rem;
+      color:#35a2ff;
+      margin-bottom:60px;
+      letter-spacing:4px;
+    }
+
+    /* ================================= */
+    /* TARJETAS */
+    /* ================================= */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.06);
+      padding:35px;
+      border-radius:25px;
+      border:1px solid rgba(255,255,255,0.1);
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .card:hover{
+      transform:scale(1.05);
+      background:rgba(255,255,255,0.12);
+    }
+
+    .card h3{
+      color:#35a2ff;
+      font-size:2rem;
+      margin-bottom:20px;
+    }
+
+    .card p{
+      line-height:1.8;
+      font-size:1.05rem;
+    }
+
+    /* ================================= */
+    /* GALERÍA */
+    /* ================================= */
+
+    .galeria{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .galeria img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+      border-radius:20px;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(0,0,0,0.6);
+    }
+
+    .galeria img:hover{
+      transform:scale(1.03);
+    }
+
+    /* ================================= */
+    /* FOOTER */
+    /* ================================= */
+
+    footer{
+      background:#010914;
+      text-align:center;
+      padding:50px 20px;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    footer h2{
+      color:#35a2ff;
+      font-size:2rem;
+      margin-bottom:15px;
+    }
+
+    footer p{
+      color:#ddd;
+      font-size:1.1rem;
+      letter-spacing:2px;
+    }
+
+    /* ================================= */
+    /* ANIMACIÓN */
+    /* ================================= */
+
+    @keyframes aparecer{
+
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    /* ================================= */
+    /* RESPONSIVE */
+    /* ================================= */
+
+    @media(max-width:768px){
+
+      h1{
+        font-size:4rem;
+      }
+
+      .subtitulo{
+        font-size:1.3rem;
+      }
+
+      .descripcion{
+        font-size:1rem;
+      }
+
+      .numero{
+        font-size:3rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================= -->
+  <!-- HEADER -->
+  <!-- ================================= -->
+
+  <header>
+
+    <div class="contenido">
+
+      <img
+      class="logo"
+      src="https://www.fae.mil.ec/wp-content/uploads/2021/08/ETFA-copia.png"
+      alt="FAE">
+
+      <h1>500 DÍAS</h1>
+
+      <div class="subtitulo">
+        SEGUNDO AÑO MILITAR · ETFA
+      </div>
+
+      <div class="descripcion">
+
+        La Escuela Técnica de la Fuerza Aérea Ecuatoriana
+        representa disciplina, compromiso y vocación
+        al servicio de la patria.
+
+        <br><br>
+
+        Cada día fortalece nuestro espíritu militar,
+        formando futuras damas y caballeros del aire
+        preparados para servir al Ecuador con honor,
+        liderazgo y excelencia.
+
+        <br><br>
+
+        Hoy celebramos nuestros
+        <strong>500 días</strong>
+        de esfuerzo y formación militar.
+
+      </div>
+
+      <!-- CONTADOR -->
+
+      <div class="contador">
+
+        <div class="box">
+          <div class="numero" id="dias">00</div>
+          <div class="texto-box">Días</div>
+        </div>
+
+        <div class="box">
+          <div class="numero" id="horas">00</div>
+          <div class="texto-box">Horas</div>
+        </div>
+
+        <div class="box">
+          <div class="numero" id="minutos">00</div>
+          <div class="texto-box">Minutos</div>
+        </div>
+
+        <div class="box">
+          <div class="numero" id="segundos">00</div>
+          <div class="texto-box">Segundos</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- ================================= -->
+  <!-- VALORES -->
+  <!-- ================================= -->
+
+  <section>
+
+    <h2 class="titulo">
+      VALORES FUNDAMENTALES
+    </h2>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <h3>Integridad</h3>
+
+        <p>
+          Actuar con rectitud, honestidad y transparencia
+          en toda circunstancia.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Valor</h3>
+
+        <p>
+          Firmeza de carácter y valentía para enfrentar
+          los retos al servicio de la patria.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Disciplina</h3>
+
+        <p>
+          Estricto cumplimiento de las leyes,
+          reglamentos y el acatamiento consciente
+          de las órdenes.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Excelencia</h3>
+
+        <p>
+          Compromiso de superación constante
+          para realizar el trabajo de la mejor manera.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================================= -->
+  <!-- GALERÍA -->
+  <!-- ================================= -->
+
+  <section>
+
+    <h2 class="titulo">
+      ORGULLO DE LA FUERZA AÉREA ECUATORIANA
+    </h2>
+
+    <div class="galeria">
+
+      <!-- ETFA -->
+      <img
+      src="https://www.fae.mil.ec/wp-content/uploads/2021/08/ETFA-copia.png"
+      alt="Aspirantes ETFA">
+
+      <!-- AVIÓN -->
+      <img
+      src="https://www.fae.mil.ec/wp-content/uploads/2025/12/IMG_6943-683x1024.jpg"
+      alt="Avión Militar">
+
+      <!-- FORMACIÓN -->
+      <img
+      src="https://eia-edu.coed.mil.ec/wp-content/uploads/2025/10/quienes_somos_eia-e1760486890984.jpg"
+      alt="Formación Militar">
+
+      <!-- PILOTOS -->
+      <img
+      src="https://www.fae.mil.ec/wp-content/uploads/PrimVistAsp3.jpeg"
+      alt="Pilotos militares">
+
+      <!-- CADETES -->
+      <img
+      src="https://www.fae.mil.ec/wp-content/uploads/AvioEscue5.jpeg"
+      alt="Cadetes militares">
+
+      <!-- TU FOTO -->
+      <img
+      src="https://www.fae.mil.ec/wp-content/uploads/PrimVistAsp4.jpeg"
+      alt="Promoción ETFA">
+
+    </div>
+
+  </section>
+
+  <!-- ================================= -->
+  <!-- FOOTER -->
+  <!-- ================================= -->
+
+  <footer>
+
+    <h2>
+      “DEL CIELO A LAS ESTRELLAS, EL ESPACIO ES NUESTRA META ”
+    </h2>
+
+    <p>
+      PROMOCIÓN LXIII ETFA ✈️
+    </p>
+
+  </footer>
+
+  <!-- ================================= -->
+  <!-- JAVASCRIPT -->
+  <!-- ================================= -->
+
+  <script>
+
+    // FECHA DE GRADUACIÓN
+
+    const fechaGraduacion =
+    new Date("October 16, 2026 00:00:00").getTime();
+
+    function actualizarContador(){
+
+      const ahora = new Date().getTime();
+
+      const diferencia =
+      fechaGraduacion - ahora;
+
+      const dias =
+      Math.floor(diferencia / (1000 * 60 * 60 * 24));
+
+      const horas =
+      Math.floor((diferencia % (1000 * 60 * 60 * 24))
+      / (1000 * 60 * 60));
+
+      const minutos =
+      Math.floor((diferencia % (1000 * 60 * 60))
+      / (1000 * 60));
+
+      const segundos =
+      Math.floor((diferencia % (1000 * 60))
+      / 1000);
+
+      document.getElementById("dias").innerHTML = dias;
+      document.getElementById("horas").innerHTML = horas;
+      document.getElementById("minutos").innerHTML = minutos;
+      document.getElementById("segundos").innerHTML = segundos;
+
+      if(diferencia < 0){
+
+        document.querySelector(".contador").innerHTML =
+        "<h2>¡Llegó el día de la graduación!</h2>";
+
+      }
+
+    }
+
+    actualizarContador();
+
+    setInterval(actualizarContador,1000);
+
+  </script>
+
+</body>
+</html>
+```
